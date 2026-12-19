@@ -88,11 +88,14 @@ ApplicationWindow {
 
                 RowLayout {
                     spacing: 8
-                    Rectangle {
-                        width: 14
-                        height: 14
-                        radius: 7
-                        color: theme.accent
+                    Image {
+                        source: "qrc:/matix.svg"
+                        sourceSize.width: 26
+                        sourceSize.height: 26
+                        Layout.preferredWidth: 26
+                        Layout.preferredHeight: 26
+                        fillMode: Image.PreserveAspectFit
+                        smooth: true
                     }
                     Text {
                         text: qsTr("Matix")

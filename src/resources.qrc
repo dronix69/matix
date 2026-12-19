@@ -2,6 +2,7 @@
     <qresource prefix="/">
         <file alias="Main.qml">Main.qml</file>
         <file alias="RoleCard.qml">RoleCard.qml</file>
+        <file alias="matix.svg">../pkgbuild/matix.svg</file>
         <file alias="i18n/en.json">i18n/en.json</file>
         <file alias="i18n/es.json">i18n/es.json</file>
     </qresource>
