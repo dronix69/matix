@@ -1,0 +1,30 @@
+# Maintainer: dronix <startel.temuco@gmail.com>
+
+pkgname=matix
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Generate a brand color palette with roles from a logo or image and export it to PDF'
+arch=('x86_64' 'aarch64')
+url='https://github.com/dronix69/matix'
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-svg' 'qt6-wayland')
+optdepends=(
+  'qt6-imageformats: WebP and other extra image formats'
+  'xdg-desktop-portal: native file dialogs'
+)
+makedepends=('gcc' 'make' 'qt6-base' 'qt6-declarative' 'qt6-svg')
+source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
+sha256sums=('a1436430a8e256d1b2409bf4523bc9c4c848ada15cc48f20462dc798caba586c')
+
+build() {
+  cd "$pkgname-$pkgver"
+  ./bin/build
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  install -Dm755 build/matix "$pkgdir/usr/bin/matix"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 pkgbuild/matix.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/matix.svg"
+  install -Dm644 pkgbuild/matix.desktop "$pkgdir/usr/share/applications/matix.desktop"
+}
