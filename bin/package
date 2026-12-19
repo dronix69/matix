@@ -1,0 +1,8 @@
+#!/bin/sh
+# Build the Arch package locally without installing it.
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+"$ROOT/bin/build"
+cd "$ROOT/pkgbuild"
+exec makepkg -f "$@"

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Build and install the Arch package into the system (asks for sudo).
+set -eu
+
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+"$ROOT/bin/build"
+cd "$ROOT/pkgbuild"
+exec makepkg -fsi "$@"

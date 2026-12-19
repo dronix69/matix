@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Matix
+Name[es]=Matix
+Comment=Generate a brand color palette with roles from a logo or image
+Comment[es]=Genera una paleta de colores de marca con roles desde un logo o imagen
+Exec=matix %f
+Icon=matix
+Terminal=false
+Categories=Graphics;Utility;
+MimeType=image/png;image/jpeg;image/webp;image/svg+xml;image/bmp;
+StartupWMClass=matix
+Keywords=palette;color;brand;logo;image;pdf;paleta;color;marca;
