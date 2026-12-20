@@ -14,7 +14,7 @@
 int main(int argc, char *argv[]) {
     QGuiApplication app(argc, argv);
     app.setApplicationName("matix");
-    app.setApplicationVersion("0.1.0");
+    app.setApplicationVersion("0.2.0");
 
     // Matches matix.desktop so the compositor and launcher pick up the icon.
     app.setDesktopFileName("matix");
