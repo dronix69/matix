@@ -1,6 +1,6 @@
 pkgbase = matix
 	pkgdesc = Generate a brand color palette with roles from a logo or image and export it to PDF
-	pkgver = 0.1.0
+	pkgver = 0.2.0
 	pkgrel = 1
 	url = https://github.com/dronix69/matix
 	arch = x86_64
@@ -17,7 +17,7 @@ pkgbase = matix
 	depends = qt6-wayland
 	optdepends = qt6-imageformats: WebP and other extra image formats
 	optdepends = xdg-desktop-portal: native file dialogs
-	source = matix-0.1.0.tar.gz::https://github.com/dronix69/matix/releases/download/v0.1.0/matix-0.1.0.tar.gz
-	sha256sums = a1436430a8e256d1b2409bf4523bc9c4c848ada15cc48f20462dc798caba586c
+	source = matix-0.2.0.tar.gz::https://github.com/dronix69/matix/releases/download/v0.2.0/matix-0.2.0.tar.gz
+	sha256sums = a8cce78946a0f34308fce62b53154a1d4efa0d7ee409fb77ed2f5a21adedb1b4
 
 pkgname = matix

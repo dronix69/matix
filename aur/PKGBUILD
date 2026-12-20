@@ -1,7 +1,7 @@
 # Maintainer: dronix <startel.temuco@gmail.com>
 
 pkgname=matix
-pkgver=0.1.0
+pkgver=0.2.0
 pkgrel=1
 pkgdesc='Generate a brand color palette with roles from a logo or image and export it to PDF'
 arch=('x86_64' 'aarch64')
@@ -14,7 +14,7 @@ optdepends=(
 )
 makedepends=('gcc' 'make' 'qt6-base' 'qt6-declarative' 'qt6-svg')
 source=("$pkgname-$pkgver.tar.gz::$url/releases/download/v$pkgver/$pkgname-$pkgver.tar.gz")
-sha256sums=('a1436430a8e256d1b2409bf4523bc9c4c848ada15cc48f20462dc798caba586c')
+sha256sums=('a8cce78946a0f34308fce62b53154a1d4efa0d7ee409fb77ed2f5a21adedb1b4')
 
 build() {
   cd "$pkgname-$pkgver"
