@@ -793,6 +793,58 @@ void Backend::resetAll() {
     setStatus(tr("Palette reset to automatic"));
 }
 
+QString Backend::cssVariableName(const QString &roleKey) {
+    QString name;
+    for (int i = 0; i < roleKey.size(); ++i) {
+        const QChar ch = roleKey.at(i);
+        if (ch.isUpper()) {
+            if (i > 0)
+                name.append('-');
+            name.append(ch.toLower());
+        } else {
+            name.append(ch);
+        }
+    }
+    return QStringLiteral("--matix-") + name;
+}
+
+QString Backend::paletteCss(const QVector<PaletteRole> &lightRoles,
+                            const QVector<PaletteRole> &darkRoles) {
+    const auto block = [](const QVector<PaletteRole> &roles, const QString &indent) {
+        QString out;
+        for (const auto &role : roles)
+            out += QStringLiteral("%1%2: %3;\n")
+                       .arg(indent, cssVariableName(role.key), colorHex(role.color));
+        return out;
+    };
+
+    // Plain CSS with custom properties so it can be pasted as-is into a
+    // stylesheet or a Moodle theme's Raw SCSS field.
+    QString css = QStringLiteral("/* Matix palette */\n:root {\n");
+    css += block(lightRoles, QStringLiteral("  "));
+    css += QStringLiteral("}\n");
+    if (!darkRoles.isEmpty()) {
+        css += QStringLiteral("\n@media (prefers-color-scheme: dark) {\n  :root {\n");
+        css += block(darkRoles, QStringLiteral("    "));
+        css += QStringLiteral("  }\n}\n");
+    }
+    return css;
+}
+
+bool Backend::copyCss() {
+    if (m_source.isEmpty()) {
+        setStatus(tr("Load an image first"));
+        return false;
+    }
+    const QVector<PaletteRole> lightRoles = buildPalette(m_source, m_overrides, false);
+    const QVector<PaletteRole> darkRoles = buildPalette(m_source, m_overrides, true);
+    const QString css = paletteCss(lightRoles, darkRoles);
+    if (QClipboard *clipboard = QGuiApplication::clipboard())
+        clipboard->setText(css);
+    setStatus(tr("CSS copied to clipboard"));
+    return true;
+}
+
 void Backend::copyText(const QString &text) {
     if (QClipboard *clipboard = QGuiApplication::clipboard())
         clipboard->setText(text);

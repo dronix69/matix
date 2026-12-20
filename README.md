@@ -21,6 +21,9 @@ logo o una imagen, y la exporta a un PDF con cada color y su código HEX.
 - **Exportar PDF**: un PDF A4 con la paleta clara, la paleta oscura y los
   colores detectados; cada tarjeta muestra rol, HEX y RGB, y marca los roles
   ajustados manualmente.
+- **Copiar CSS**: copia la paleta clara y oscura como variables CSS
+  (`--matix-*`) listas para pegar en una hoja de estilos o en el campo
+  *Raw SCSS* de un tema Moodle.
 - **Integración opcional con Omarchy**: sigue su color de acento, redondeo y
   idioma; en un Arch Linux normal funciona con los valores por defecto y el
   idioma del sistema (`LANG`).

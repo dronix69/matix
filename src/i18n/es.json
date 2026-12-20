@@ -2,6 +2,7 @@
   "Matix": "Matix",
   "Open image": "Abrir imagen",
   "Export PDF": "Exportar PDF",
+  "Copy CSS": "Copiar CSS",
   "Light": "Claro",
   "Dark": "Oscuro",
   "Open image to preview": "Abre una imagen para ver la vista previa",
@@ -59,6 +60,7 @@
   "Role reset to automatic": "Rol restablecido a automático",
   "Palette reset to automatic": "Paleta restablecida a automático",
   "Copied %1": "%1 copiado",
+  "CSS copied to clipboard": "CSS copiado al portapapeles",
   "Could not export PDF": "No se pudo exportar el PDF",
   "Could not export PDF: %1": "No se pudo exportar el PDF: %1",
   "PDF exported: %1": "PDF exportado: %1"

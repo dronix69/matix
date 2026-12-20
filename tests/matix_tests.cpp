@@ -1,5 +1,7 @@
+#include <QClipboard>
 #include <QDir>
 #include <QFile>
+#include <QGuiApplication>
 #include <QImage>
 #include <QPainter>
 #include <QTemporaryDir>
@@ -360,6 +362,60 @@ private slots:
         // An unwritable destination fails cleanly.
         const QString badPath = dir.filePath("missing-folder/out.pdf");
         QVERIFY(!backend.exportPdf(badPath));
+    }
+
+    void exportsCssVariablesForLightAndDark()
+    {
+        const QImage image = stripes({{QColor("#E63946"), 60}, {QColor("#1D3557"), 30}, {QColor("#2A9D8F"), 10}});
+        const auto source = Backend::extractColors(image, 8);
+        const auto light = Backend::buildPalette(source, {}, false);
+        const auto dark = Backend::buildPalette(source, {}, true);
+
+        QCOMPARE(Backend::cssVariableName("primary"), QString("--matix-primary"));
+        QCOMPARE(Backend::cssVariableName("primaryHover"), QString("--matix-primary-hover"));
+        QCOMPARE(Backend::cssVariableName("onPrimary"), QString("--matix-on-primary"));
+        QCOMPARE(Backend::cssVariableName("textMuted"), QString("--matix-text-muted"));
+
+        const QString css = Backend::paletteCss(light, dark);
+        QVERIFY(css.startsWith("/* Matix palette */\n:root {\n"));
+        QVERIFY(css.contains("  --matix-primary: " + Backend::colorHex(roleColor(light, "primary")) + ";\n"));
+        QVERIFY(css.contains("  --matix-text-muted: " + Backend::colorHex(roleColor(light, "textMuted")) + ";\n"));
+        QVERIFY(css.contains("\n@media (prefers-color-scheme: dark) {\n  :root {\n"));
+        QVERIFY(css.contains("    --matix-primary: " + Backend::colorHex(roleColor(dark, "primary")) + ";\n"));
+        QVERIFY(css.endsWith("  }\n}\n"));
+        for (int i = 0; i < Backend::roleCount(); ++i)
+            QVERIFY2(css.contains(Backend::cssVariableName(Backend::roleKeyAt(i)) + ": "),
+                     qPrintable(Backend::roleKeyAt(i)));
+        QCOMPARE(css.count("--matix-"), 2 * Backend::roleCount());
+        // Safe to paste as-is into a Moodle Raw SCSS field or a plain stylesheet.
+        QVERIFY(!css.contains("//"));
+
+        const auto lightEmpty = QVector<PaletteRole>{};
+        const auto darkEmpty = QVector<PaletteRole>{};
+        QVERIFY(!Backend::paletteCss(lightEmpty, darkEmpty).contains("@media"));
+    }
+
+    void copiesCssToClipboard()
+    {
+        Backend empty;
+        QVERIFY(!empty.copyCss());
+        QVERIFY(!empty.statusMessage().isEmpty());
+
+        QTemporaryDir dir;
+        const QString imagePath = dir.filePath("logo.png");
+        stripes({{QColor("#E63946"), 60}, {QColor("#1D3557"), 30}, {QColor("#2A9D8F"), 10}})
+            .save(imagePath, "PNG");
+
+        Backend backend;
+        QVERIFY(backend.loadImage(imagePath));
+        backend.assignRole("accent", "#0EA5E9");
+        QVERIFY(backend.copyCss());
+        QCOMPARE(backend.statusMessage(), QString("CSS copied to clipboard"));
+        if (QClipboard *clipboard = QGuiApplication::clipboard();
+            clipboard && clipboard->text().startsWith("/* Matix palette */")) {
+            QVERIFY(clipboard->text().contains("--matix-accent: #0EA5E9;"));
+            QVERIFY(clipboard->text().contains("@media (prefers-color-scheme: dark)"));
+        }
     }
 
     void themeReadsOmarchyAccent()

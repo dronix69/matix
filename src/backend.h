@@ -61,6 +61,7 @@ public:
     Q_INVOKABLE void resetRole(const QString &roleKey);
     Q_INVOKABLE void resetAll();
     Q_INVOKABLE bool exportPdf(const QString &pathOrUrl);
+    Q_INVOKABLE bool copyCss();
     Q_INVOKABLE void copyText(const QString &text);
 
     // Pure helpers, also exercised by the test suite.
@@ -69,6 +70,9 @@ public:
     static QVector<PaletteRole> buildPalette(const QVector<ExtractedColor> &source,
                                              const QHash<QString, QColor> &overrides,
                                              bool darkMode);
+    static QString cssVariableName(const QString &roleKey);
+    static QString paletteCss(const QVector<PaletteRole> &lightRoles,
+                              const QVector<PaletteRole> &darkRoles);
     static double contrastRatio(const QColor &a, const QColor &b);
     static QString colorHex(const QColor &color);
     static QString roleKeyAt(int index);

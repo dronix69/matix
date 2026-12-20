@@ -163,6 +163,15 @@ ApplicationWindow {
                 }
 
                 Button {
+                    text: qsTr("Copy CSS")
+                    font.pixelSize: 12
+                    font.capitalization: Font.MixedCase
+                    enabled: backend.hasImage
+                    Material.roundedScale: theme.radius
+                    onClicked: backend.copyCss()
+                }
+
+                Button {
                     text: qsTr("Export PDF")
                     font.pixelSize: 12
                     font.capitalization: Font.MixedCase

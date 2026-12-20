@@ -21,6 +21,9 @@ then export it as a PDF listing every color with its HEX code.
 - **PDF export**: a two-page A4 PDF with the light palette, the dark palette
   and the detected colors. Every card shows the role name, HEX and RGB values,
   and manually adjusted roles are tagged.
+- **Copy CSS**: copies the light and dark palettes as CSS custom properties
+  (`--matix-*`) ready to paste into a stylesheet or a Moodle theme's *Raw SCSS*
+  field.
 - **Optional Omarchy integration**: follows Omarchy's accent color, window
   rounding and language. On a plain Arch Linux install it uses sensible
   defaults and the system language from `LANG` (English and Spanish catalogs
